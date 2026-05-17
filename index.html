@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Grade Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="app-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">AltSchool Assessment 3</p>
+        <h1 id="page-title">Student Grade Tracker</h1>
+      </div>
+      <div class="average-panel" aria-live="polite">
+        <span>Average Grade</span>
+        <strong id="averageGrade">0</strong>
+      </div>
+    </section>
+
+    <section class="tracker-layout">
+      <form id="studentForm" class="student-form" novalidate>
+        <h2>Add Student</h2>
+
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" name="studentName" placeholder="e.g. Ada Lovelace" autocomplete="off">
+
+        <label for="studentGrade">Grade</label>
+        <input type="number" id="studentGrade" name="studentGrade" placeholder="0 - 100" min="0" max="100" step="1">
+
+        <p id="formMessage" class="form-message" role="alert"></p>
+
+        <button type="submit">Add Student</button>
+      </form>
+
+      <section class="student-list" aria-labelledby="student-list-title">
+        <div class="list-heading">
+          <h2 id="student-list-title">Students</h2>
+          <span id="studentCount">0 students</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Grade</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+
+        <p id="emptyState" class="empty-state">No students added yet.</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
